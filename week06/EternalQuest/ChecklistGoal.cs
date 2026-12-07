@@ -1,7 +1,3 @@
-//	Track progress toward a target	Award points per event; add the bonus only when reaching the target; stop awarding afterward
-
-using System;
-
 namespace EternalQuest
 {
     public class ChecklistGoal : Goal
@@ -10,23 +6,35 @@ namespace EternalQuest
         private int _currentCount;
         private int _bonus;
 
-        public ChecklistGoal(string name, string description, int points, int targetCount, int bonus) : base(name, description, points)
+        public ChecklistGoal(
+            string name,
+            string description,
+            int points,
+            int targetCount,
+            int bonus,
+            int currentCount = 0)
+            : base(name, description, points)
         {
             _targetCount = targetCount;
+            _currentCount = currentCount;
             _bonus = bonus;
-            _currentCount = 0;
         }
 
-        public override void RecordEvent()
+        public override long RecordEvent()
         {
-            if (!IsComplete())
+            if (IsComplete())
             {
-                _currentCount++;
-                if (IsComplete())
-                {
-                    _points += _bonus;
-                }
+                return 0;
             }
+
+            _currentCount++;
+
+            if (IsComplete())
+            {
+                return (long)Points + _bonus;
+            }
+
+            return Points;
         }
 
         public override bool IsComplete()
@@ -34,14 +42,14 @@ namespace EternalQuest
             return _currentCount >= _targetCount;
         }
 
-        public override string GetStringRepresentation()
-        {
-            return $"ChecklistGoal|{_name}|{_description}|{_points}|{_targetCount}|{_currentCount}|{_bonus}";
-        }
-
         public override string GetDetailsString()
         {
-            return $"{_name}: {_description} ({_points} points) -- Progress: {_currentCount}/{_targetCount}";
+            return $"{base.GetDetailsString()} -- Completed {_currentCount}/{_targetCount} times";
+        }
+
+        public override string GetStringRepresentation()
+        {
+            return $"ChecklistGoal|{Name}|{Description}|{Points}|{_targetCount}|{_currentCount}|{_bonus}";
         }
     }
 }
