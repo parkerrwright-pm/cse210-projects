@@ -3,9 +3,13 @@ namespace EternalQuest
 {
     public abstract class Goal
     {
-        protected string _name;
-        protected string _description;
-        protected int _points;
+        private string _name;
+        private string _description;
+        private int _points;
+
+        protected string Name => _name;
+        protected string Description => _description;
+        protected int Points => _points;
 
         public Goal(string name, string description, int points)
         {
@@ -14,7 +18,7 @@ namespace EternalQuest
             _points = points;
         }
 
-        public abstract void RecordEvent();
+        public abstract long RecordEvent();
         public abstract bool IsComplete();
         public abstract string GetStringRepresentation();
 

@@ -8,8 +8,9 @@ namespace EternalQuest
         {
         }
 
-        public override void RecordEvent()
+        public override long RecordEvent()
         {
+            return Points;
         }
 
         public override bool IsComplete()
@@ -19,7 +20,7 @@ namespace EternalQuest
 
         public override string GetStringRepresentation()
         {
-            return $"EternalGoal|{_name}|{_description}|{_points}";
+            return $"EternalGoal|{Name}|{Description}|{Points}";
         }
     }
 }
