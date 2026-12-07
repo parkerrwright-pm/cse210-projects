@@ -23,5 +23,9 @@ namespace EternalQuest
             string maker = IsComplete() ? "X" : " ";
             return $"[{maker}] {_name}: {_description} ({_points} points)";
         }
+        public int GetPoints()
+        {
+            return _points;
+        }
     }
 }
