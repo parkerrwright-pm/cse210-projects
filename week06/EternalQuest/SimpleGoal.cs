@@ -1,18 +1,28 @@
-using System;
 namespace EternalQuest
 {
     public class SimpleGoal : Goal
     {
         private bool _isComplete;
 
-        public SimpleGoal(string name, string description, int points) : base(name, description, points)
+        public SimpleGoal(
+            string name,
+            string description,
+            int points,
+            bool isComplete = false)
+            : base(name, description, points)
         {
-            _isComplete = false;
+            _isComplete = isComplete;
         }
 
-        public override void RecordEvent()
+        public override long RecordEvent()
         {
+            if (_isComplete)
+            {
+                return 0;
+            }
+
             _isComplete = true;
+            return Points;
         }
 
         public override bool IsComplete()
@@ -22,7 +32,7 @@ namespace EternalQuest
 
         public override string GetStringRepresentation()
         {
-            return $"SimpleGoal|{_name}|{_description}|{_points}|{_isComplete}";
+            return $"SimpleGoal|{Name}|{Description}|{Points}|{_isComplete}";
         }
     }
 }
