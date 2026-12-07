@@ -20,7 +20,8 @@ namespace EternalQuest
 
         public virtual string GetDetailsString()
         {
-            return $"{_name}: {_description} ({_points} points)";
+            string maker = IsComplete() ? "X" : " ";
+            return $"[{maker}] {_name}: {_description} ({_points} points)";
         }
     }
 }
